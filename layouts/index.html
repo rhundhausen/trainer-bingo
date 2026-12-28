@@ -5,12 +5,11 @@
   <title>Trainer Bingo</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
-  <link rel="preload" href="/images/background-scrum.png" as="image">
-  <link rel="preload" href="/images/background-technical.png" as="image">
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
   <div class="board-container">
+    <h1 class="title"><img src="/images/title.png" width="736" height="68" alt="Trainer Bingo" /></h1>
     <div class="bingo" id="bingoBoard"></div>
     <div class="controls">
       <label><input type="radio" name="category" value="scrum" checked />Scrum</label>
@@ -24,6 +23,57 @@
 
   <script>
     let currentCategory = 'scrum'; // Track which category is selected
+
+    // Every winning line, as cell positions 0-24: 5 rows, 5 columns, 2 diagonals
+    const five = [0, 1, 2, 3, 4];
+    const winningLines = [
+      ...five.map(row => five.map(col => row * 5 + col)),
+      ...five.map(col => five.map(row => row * 5 + col)),
+      five.map(i => i * 6),
+      five.map(i => i * 4 + 4)
+    ];
+
+    function toggleCell(board, index) {
+      const cells = board.children;
+      if (!cells[index].classList.toggle("active")) return;
+
+      // Only lines through the cell just marked can be new bingos
+      const completed = winningLines.filter(line =>
+        line.includes(index) && line.every(i => cells[i].classList.contains("active")));
+      if (completed.length) blink(board, [...new Set(completed.flat())].map(i => cells[i]));
+    }
+
+    // A cell's normal look, for the "off" half of each blink
+    function lookOf(cell) {
+      const { backgroundColor, backgroundImage, color, boxShadow } = getComputedStyle(cell);
+      return { backgroundColor, backgroundImage, color, boxShadow };
+    }
+
+    function blink(board, cells) {
+      // Finish any earlier blink first, so lookOf never picks up its gold
+      cells.forEach(cell => cell.getAnimations().forEach(a => a.id === "bingo" && a.cancel()));
+
+      const gold = {
+        backgroundColor: "#ffc400",
+        backgroundImage: "none",
+        color: "#1b2529",
+        boxShadow: "0 0 2.5cqw #ffd23f"
+      };
+      // People who ask for reduced motion get one steady highlight instead of blinking
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const animations = cells.map(cell => reduced
+        ? cell.animate([gold, gold], 2000)
+        : cell.animate([gold, { ...gold, offset: 0.5 }, { ...lookOf(cell), offset: 0.5 }, lookOf(cell)],
+            { duration: 500, iterations: 4 }));
+
+      board.classList.add("celebrating");
+      Promise.allSettled(animations.map(a => a.finished)).then(() => {
+        const stillBlinking = [...board.children].some(cell =>
+          cell.getAnimations().some(a => a.id === "bingo" && a.playState === "running"));
+        if (!stillBlinking) board.classList.remove("celebrating");
+      });
+      animations.forEach(a => { a.id = "bingo"; });
+    }
 
     function loadBoard(file) {
       fetch(file)
@@ -42,6 +92,7 @@
 
           const board = document.getElementById("bingoBoard");
           board.innerHTML = '';
+          board.classList.remove("celebrating");
 
           for (let i = 0; i < 25; i++) {
             const div = document.createElement("div");
@@ -54,10 +105,11 @@
             } else {
               const data = selected[i < 12 ? i : i - 1];
               div.textContent = data.type;
+              div.style.setProperty("--longest", Math.max(...data.type.split(/[\s-]+/).map(word => word.length)));
               div.setAttribute("data-tooltip", data.description);
 
               // Only non-free spaces are clickable
-              div.addEventListener("click", () => div.classList.toggle("active"));
+              div.addEventListener("click", () => toggleCell(board, i));
             }
 
             board.appendChild(div);
@@ -66,11 +118,8 @@
         .catch(err => console.error("Failed to load XML:", err));
     }
 
-    function setBackgroundImage(type) {
-      const board = document.querySelector(".board-container");
-      board.style.backgroundImage = type === 'technical'
-        ? "url('/images/background-technical.png')"
-        : "url('/images/background-scrum.png')";
+    function setTheme(type) {
+      document.documentElement.dataset.theme = type;
     }
 
     // Load initial board
@@ -84,7 +133,7 @@
           ? '/students-technical.xml'
           : '/students-scrum.xml';
         loadBoard(file);
-        setBackgroundImage(currentCategory);
+        setTheme(currentCategory);
       });
     });
 

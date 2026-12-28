@@ -2,7 +2,7 @@
 <StudentTypes>
   <StudentType>
     <Type>Assassin</Type>
-    <Description>The Assassin interacts with you throughout class; never complains, actively particpates, and then gives horrible scores without any comments</Description>
+    <Description>The Assassin interacts with you throughout class; never complains, actively participates, and then gives horrible scores without any comments</Description>
   </StudentType>
   <StudentType>
     <Type>Buddy</Type>
@@ -18,11 +18,11 @@
   </StudentType>
   <StudentType>
     <Type>Doppelgänger</Type>
-    <Description>Beware of Dopplegangers, because they are not really interested in the material you are teaching; they want to be an instructor or presenter themselves; all of their questions pertain to metadata about the event, you, and your career</Description>
+    <Description>Beware of Doppelgängers, because they are not really interested in the material you are teaching; they want to be an instructor or presenter themselves; all of their questions pertain to metadata about the event, you, and your career</Description>
   </StudentType>
   <StudentType>
     <Type>Fidget</Type>
-    <Description>Fidgets can't stay still; constantly shifting, shuffling, and possible loud sighing; you know the chairs are going to get horrible scores</Description>
+    <Description>Fidgets can't stay still; constantly shifting, shuffling, and possibly loud sighing; you know the chairs are going to get horrible scores</Description>
   </StudentType>
   <StudentType>
     <Type>Flirt</Type>
@@ -74,7 +74,7 @@
   </StudentType>
   <StudentType>
     <Type>Stalker</Type>
-    <Description>Beware of Stalkers; These are Buddies who don't give you a break; they will not let you take breaks, eat lunch, or go to the restroom without following and asking questions or telling stores; identify early to provide a false email address</Description>
+    <Description>Beware of Stalkers; These are Buddies who don't give you a break; they will not let you take breaks, eat lunch, or go to the restroom without following and asking questions or telling stories; identify early to provide a false email address</Description>
   </StudentType>
   <StudentType>
     <Type>Star</Type>
@@ -82,15 +82,15 @@
   </StudentType>
   <StudentType>
     <Type>Story Teller</Type>
-    <Description>Story-Tellers have a way of sucking you in; they may have a good question or comment to make, but unfortunately, they have preface it with a long preamble or story; might qualify as a "Dinosaur"</Description>
+    <Description>Story-Tellers have a way of sucking you in; they may have a good question or comment to make, but unfortunately, they have to preface it with a long preamble or story; might qualify as a "Dinosaur"</Description>
   </StudentType>
   <StudentType>
     <Type>Thunder Stealer</Type>
-    <Description>A type of "Know-It-All" or "Doppleganger" who steals your punchlines or answers as you are explaining a concept</Description>
+    <Description>A type of "Know-It-All" or "Doppelgänger" who steals your punchlines or answers as you are explaining a concept</Description>
   </StudentType>
   <StudentType>
     <Type>Time Traveller</Type>
-    <Description>The time-traveller is a type of "Rain-Man" who, by the end of the day or week, starts to synthesize the material and begins asking questions from earlier in the week; Time travellers may also work backwords, constantly asking you questions about material later in the day or week</Description>
+    <Description>The time-traveller is a type of "Rain-Man" who, by the end of the day or week, starts to synthesize the material and begins asking questions from earlier in the week; Time travellers may also work backwards, constantly asking you questions about material later in the day or week</Description>
   </StudentType>
   <StudentType>
     <Type>Turncoat</Type>
@@ -106,7 +106,7 @@
   </StudentType>
   <StudentType>
     <Type>Blue Screen</Type>
-    <Description>The Blue Screen is the unluck student who's computer just locks up or otherwise misbehaves. Usually walking over and standing near the computer fixes the problem.</Description>
+    <Description>The Blue Screen is the unlucky student whose computer just locks up or otherwise misbehaves. Usually walking over and standing near the computer fixes the problem.</Description>
   </StudentType>
   <StudentType>
     <Type>Headstart</Type>
@@ -138,7 +138,7 @@
   </StudentType>
   <StudentType>
     <Type>Hindsight</Type>
-    <Description>Hindsights are quick to point our errors in your code AFTER Intellisense or the parser points out the error. "Oh, you needed a semicolon back there".</Description>
+    <Description>Hindsights are quick to point out errors in your code AFTER Intellisense or the parser points out the error. "Oh, you needed a semicolon back there".</Description>
   </StudentType>
   <StudentType>
     <Type>Autist</Type>
