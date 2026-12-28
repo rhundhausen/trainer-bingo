@@ -46,3 +46,6 @@ desktop.ini
 # Terraform state (if used)
 *.tfstate
 *.tfstate.backup
+
+# Wrangler local cache
+/.wrangler/
